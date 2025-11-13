@@ -1,0 +1,260 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: linear-gradient(135deg, #dff4ff, #c4eaff, #e9faff);
+  color: #0f172a;
+}
+
+/* NAVBAR */
+.navbar {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 85%;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 18px;
+  backdrop-filter: blur(14px);
+  background: rgba(255,255,255,0.55);
+  border: 1px solid rgba(255,255,255,0.35);
+  box-shadow: 0 6px 25px rgba(0,0,0,0.12);
+  z-index: 50;
+}
+
+.logo {
+  width: 70px;     
+  border-radius: 14px;
+}
+
+
+.brand {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* HEADER */
+.app-header {
+  text-align: center;
+  padding: 110px 16px 20px;
+}
+
+.app-header h1 {
+  font-size: 38px;
+  margin: 0;
+}
+
+.subtitle {
+  margin-top: 6px;
+  color: #475569;
+}
+
+/* GRID */
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 1fr 330px;
+}
+
+/* GLASS CARDS */
+.glass {
+  background: rgba(255,255,255,0.55);
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.35);
+  box-shadow: 0 6px 28px rgba(0,0,0,0.12);
+}
+
+/* CHAT CARD */
+.chat-card {
+  height: calc(100vh - 240px);
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+/* CHAT WINDOW */
+.chat-window {
+  flex: 1;
+  padding: 22px;
+  overflow-y: auto;
+  display: flex;
+  gap: 12px;
+  flex-direction: column;
+}
+
+/* MESSAGES */
+.msg {
+  max-width: 78%;
+  padding: 14px 18px;
+  border-radius: 16px;
+  line-height: 1.45;
+  animation: fadeIn 0.25s forwards;
+}
+
+.msg.user {
+  align-self: flex-end;
+  background: #3b82f6;
+  color: white;
+}
+
+.msg.bot {
+  align-self: flex-start;
+  background: #1e293b;
+  color: #f1f5f9;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* TYPING */
+.typing {
+  display: flex;
+  gap: 5px;
+  padding-left: 22px;
+  padding-bottom: 8px;
+}
+
+.typing span {
+  width: 7px;
+  height: 7px;
+  background: #64748b;
+  border-radius: 50%;
+  animation: blink 1.4s infinite;
+}
+
+@keyframes blink {
+  0% { opacity: 0.2; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-3px); }
+  100% { opacity: 0.2; transform: translateY(0); }
+}
+
+.hidden { display: none; }
+
+/* CHAT INPUT */
+.chat-input {
+  display: flex;
+  gap: 10px;
+  padding: 16px;
+  border-top: 1px solid rgba(0,0,0,0.08);
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  background: white;
+  font-size: 15px;
+}
+
+.send-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* SIDE PANEL */
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.panel-card {
+  padding: 18px;
+}
+
+.panel-card h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  color: #0f172a;
+}
+
+/* MOOD BUTTONS */
+.mood-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mood {
+  padding: 10px 12px;
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+#moodNote {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  margin-top: 10px;
+}
+
+.primary-btn {
+  margin-top: 10px;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: #22c55e;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+.danger-btn {
+  margin-top: 10px;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: #c52225;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.danger-btn:hover {
+  opacity: 0.85;
+}
+
+
+/* BREATHING (RESTORED ANIMATION) */
+.breath-circle {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #22d3ee, #2563eb);
+  transition: transform 1.1s ease;
+  box-shadow: 0 0 40px rgba(34,211,238,0.35);
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 20px;
+  color: #475569;
+  font-size: 14px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .container { grid-template-columns: 1fr; }
+}

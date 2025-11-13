@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InnerSight</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Floating Navbar -->
+  <nav class="navbar glass">
+    <img src= "logo.png" class="logo" />
+
+    <span class="brand">InnerSight</span>
+  </nav>
+
+  <header class="app-header fade-slide">
+    <h1>InnerSight</h1>
+    <p class="subtitle">A calm space created for you</p>
+  </header>
+
+  <main class="container fade-slide">
+
+    <section class="chat-card glass hover-lift">
+      <div id="chat" class="chat-window">
+        <div class="msg bot fade-in">Hi, I’m here for you. How are you feeling today?</div>
+      </div>
+
+      <div id="typingIndicator" class="typing hidden">
+        <span></span><span></span><span></span>
+      </div>
+
+      <div class="chat-input">
+        <input id="userInput" type="text" placeholder="Type your message..." autocomplete="off"/>
+        <button id="sendBtn" class="send-btn">➤</button>
+      </div>
+    </section>
+
+    <section class="side-panel">
+
+      <div class="panel-card glass hover-lift">
+        <h2>Mood Tracker</h2>
+        <div class="mood-buttons">
+          <button class="mood" data-mood="great">😄</button>
+          <button class="mood" data-mood="ok">🙂</button>
+          <button class="mood" data-mood="meh">😐</button>
+          <button class="mood" data-mood="sad">😔</button>
+          <button class="mood" data-mood="anxious">😟</button>
+        </div>
+        <input id="moodNote" type="text" placeholder="Optional note..." />
+        <button id="saveMoodBtn" class="primary-btn">Save Mood</button>
+        <div id="moodStatus" class="status"></div>
+      </div>
+
+      <div class="panel-card glass hover-lift">
+        <h2>Breathing Exercise</h2>
+        <div class="breathing">
+          <div id="breathCircle" class="breath-circle glow-ring"></div>
+          <div id="breathInstruction" class="breath-instruction">Press Start</div>
+          <div class="breath-controls">
+            <button id="startBreathBtn" class="primary-btn">Start</button>
+            <button id="stopBreathBtn" class="danger-btn">Stop</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card glass hover-lift">
+        <h2>Resources</h2>
+        <ul class="resources">
+          <li><a href="#">WHO: Mental Health</a></li>
+          <li><a href="#">NIMH: Get Help</a></li>
+          <li><a href="#">Global Suicide Hotlines</a></li>
+        </ul>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="footer fade-slide">InnerSight © 2025 — Stay kind to yourself</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
